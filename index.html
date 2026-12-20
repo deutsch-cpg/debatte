@@ -304,7 +304,7 @@ footer .foot-note{margin-top:12px}
     <div class="card"><h4>So arbeitest du</h4>
       <p>Geh die Stationen der Reihe nach durch. Jede Station hat Aufgaben zum Anklicken.</p>
       <p>Die <b>✦ Expertenaufträge</b> sind freiwillig.</p>
-      <p><b>Am Ende:</b> Speichere in Station 6 dein Ergebnis als PDF und <b>schick es an deine Lehrkraft</b>.</p></div>
+      <p><b>Am Ende:</b> Speichere in Station 6 dein Ergebnis als PDF und <b>schick es deiner Lehrerin über den ByCS-Messenger</b>.</p></div>
     <div class="card"><h4>Die Stationen</h4>
       <ol style="margin:0;padding-left:1.2em">
         <li>Pro oder Contra? – Seite auslosen</li>
@@ -654,7 +654,8 @@ footer .foot-note{margin-top:12px}
   <div class="noprint">
     <div class="kicker">Abschluss</div>
     <h2>Mein Ergebnis</h2>
-    <p class="lead">Hier ist alles gesammelt, was du auf den Stationen bearbeitet hast. Trag deinen Namen ein und speichere das Ergebnis als PDF.</p>
+    <p class="lead">Hier sammelt die Seite, was du bearbeitet hast. Trag noch deinen Namen und deine Klasse ein und schätze dich ein. Dann kannst du dein Blatt als PDF speichern, teilen oder ausdrucken. Alles entsteht direkt hier im Browser. Zur Vorbereitung auf deine Debatte brauchst du es wieder.</p>
+    <div class="card" style="border-left:4px solid var(--gold)"><b>Abgabe</b><br>Speichere dein Blatt als PDF und schick es deiner Lehrerin über den ByCS-Messenger. Tipp: Mit „Teilen“ kannst du die PDF direkt an eine andere App weitergeben.</div>
     <div class="card namefields">
       <label>Name<input id="resName" autocomplete="off"></label>
       <label>Klasse<input id="resClass" autocomplete="off"></label>
@@ -665,9 +666,10 @@ footer .foot-note{margin-top:12px}
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
       <button class="btn" id="pdfBtn">📄 Als PDF speichern</button>
+      <button class="btn ghost" id="shareBtn" type="button">Teilen</button>
       <button class="btn ghost" id="printBtn" type="button">Drucken</button>
     </div>
-    <p class="hint" style="margin-top:8px">Ein Klick genügt: Die PDF-Datei wird sofort auf deinem Gerät gespeichert (meist im Ordner <b>„Downloads“</b>, auf dem iPad in der App <b>„Dateien“</b>). <b>Schick die PDF dann an deine Lehrkraft.</b></p>
+    <p class="hint" id="shareHint" style="margin-top:8px">Die PDF-Datei wird sofort auf deinem Gerät gespeichert (meist im Ordner <b>„Downloads“</b>, auf dem iPad in der App <b>„Dateien“</b>).</p>
     <div class="card" style="border-left:4px solid var(--con)"><b>Wichtig:</b> Deine Eingaben werden auf diesem Gerät zwischengespeichert – auch wenn du die Seite neu lädst, sind sie noch da. Sie werden aber <b>nicht automatisch an deine Lehrkraft geschickt</b> – dafür ist die PDF da.<br><br>Arbeitest du an einem <b>geteilten Gerät</b> (z. B. Schul-iPad)? Dann klicke ganz am Ende auf <b>„Alles löschen“</b>, damit der Nächste deine Antworten nicht sieht.<div style="margin-top:10px"><button class="btn ghost" id="wipeBtn" type="button">🗑 Alles löschen</button></div></div>
   </div>
   <div class="sheet" id="sheet"></div>
@@ -1196,6 +1198,21 @@ $('#pdfBtn').onclick=()=>{
   const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='Debatte_'+nm+'.pdf';
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),4000);
 };
+(function(){
+  const b=$('#shareBtn'); if(!navigator.share){b.hidden=true; return;}
+  b.onclick=async()=>{
+    renderSheet();
+    const nm=($('#resName').value.trim()||'Ergebnis').replace(/[^A-Za-z0-9ÄÖÜäöüß_-]+/g,'_');
+    const f=new File([buildPDF(sheetBlocks())],'Debatte_'+nm+'.pdf',{type:'application/pdf'});
+    try{
+      if(navigator.canShare&&navigator.canShare({files:[f]})) await navigator.share({files:[f],title:'Debatte: mein Ergebnis'});
+      else throw new Error('nofiles');
+    }catch(e){
+      if(e&&e.name==='AbortError') return;
+      $('#shareHint').textContent='Teilen geht hier leider nicht. Nimm „Als PDF speichern“ und schick die Datei dann selbst weiter.';
+    }
+  };
+})();
 
 window.addEventListener('beforeprint',renderSheet);
 ready=true;
