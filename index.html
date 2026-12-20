@@ -197,6 +197,12 @@ details.help ul{margin:4px 0;padding-left:1.2em}
 .va-crit{border-top:1px solid var(--line);padding-top:10px;margin-top:12px}
 .va-desc{font-size:.9rem;color:var(--muted);min-height:1.3em}
 .va-total{font-family:var(--serif);font-size:1.2rem;margin-top:12px}
+details.why{background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:var(--radius);padding:12px 16px;margin:6px 0 16px}
+details.why summary{cursor:pointer;font-family:var(--serif);font-weight:700;font-size:1.08rem;list-style:none}
+details.why summary::-webkit-details-marker{display:none}
+details.why summary::before{content:"▸ ";color:var(--gold)}
+details.why[open] summary::before{content:"▾ "}
+details.why .grid>div{background:#f4f8fc;border-radius:8px;padding:10px 12px;font-size:.95rem}
 textarea.notes{width:100%;min-height:80px;font:inherit;font-size:.95rem;border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-top:4px;background:#fff;color:var(--ink);resize:vertical}
 .notes-lbl{display:block;font-size:.85rem;font-weight:600;color:var(--muted);margin-top:10px}
 .namefields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -265,6 +271,17 @@ footer .foot-note{margin-top:12px}
   <div class="kicker">Willkommen</div>
   <h2>Worum geht es?</h2>
   <p class="lead">Eine <b>Debatte</b> ist ein Gespräch nach festen Regeln, in dem eine <b>Entscheidungsfrage</b> beantwortet werden soll („Soll …?“). Zwei Rednerinnen oder Redner sprechen sich <span style="color:var(--pro);font-weight:700">für</span> die gefragte Maßnahme aus, zwei <span style="color:var(--con);font-weight:700">dagegen</span>. Wer debattiert, heißt bei <i>Jugend debattiert</i> <b>Debattant</b> bzw. <b>Debattantin</b>.</p>
+  <details class="why">
+    <summary>Wozu debattieren? <span class="hint">(zum Aufklappen)</span></summary>
+    <div class="grid g2" style="margin-top:10px">
+      <div><b>🎯 Für dich selbst</b><br>Du lernst, deine Meinung klar zu sagen und mit Gründen zu stützen – statt nur „Ich find das halt so“. Und du lernst, dich kurz zu fassen und schnell auf den Punkt zu kommen.</div>
+      <div><b>👂 Für das Miteinander</b><br>Du übst, genau zuzuhören, die Gründe der anderen ernst zu nehmen und eine andere Meinung auszuhalten. So lassen sich Streitfragen fair lösen – ohne laut zu werden.</div>
+      <div><b>🗳️ Für die Demokratie</b><br>In einer Demokratie wird über wichtige Fragen gemeinsam gestritten und dann entschieden – im Parlament, im Gemeinderat, in der SMV. Dafür braucht es Menschen, die kritische Fragen stellen und fair debattieren können.</div>
+      <div><b>🎤 Für später</b><br>Vor anderen sicher sprechen brauchst du bei Referaten, in Vorstellungsgesprächen und im Beruf. Wer beide Seiten kennt, kann außerdem Behauptungen besser prüfen, auch im Netz.</div>
+    </div>
+    <p style="margin:10px 0 0">Und ganz konkret: <b>Am CPG ersetzt die Debatte in der 9. Klasse eine Schulaufgabe.</b></p>
+    <p class="hint" style="margin:6px 0 0">Nach: Hielscher/Kemmann/Wagner, <i>Debattieren unterrichten</i> (2022), und den CPG-Vorgaben.</p>
+  </details>
   <div class="grid g2">
     <div class="card"><h4>So arbeitest du</h4>
       <p>Geh die Stationen der Reihe nach durch. Jede Station hat Aufgaben zum Anklicken.</p>
