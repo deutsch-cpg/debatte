@@ -641,7 +641,7 @@ footer .foot-note{margin-top:12px}
       <button class="btn" id="printBtn">Als PDF speichern</button>
     </div>
     <p class="hint" style="margin-top:8px">So geht’s: Es öffnet sich das Druckfenster. Wähle dort als Drucker bzw. Ziel <b>„Als PDF speichern“</b>. Auf Tablet oder Handy findest du „Drucken“ meist im Teilen-Menü; von dort lässt sich ein PDF sichern.</p>
-    <div class="card" style="border-left:4px solid var(--con)"><b>Wichtig:</b> Deine Ergebnisse werden nirgends gespeichert. Wenn du die Seite neu lädst oder schließt, sind sie weg. Speichere das PDF also, bevor du die Seite verlässt.</div>
+    <div class="card" style="border-left:4px solid var(--con)"><b>Wichtig:</b> Deine Eingaben werden auf diesem Gerät zwischengespeichert – auch wenn du die Seite neu lädst, sind sie noch da. Sie werden aber <b>nicht automatisch an deine Lehrkraft geschickt</b>. Speichere das PDF und gib es ab.<br><br>Arbeitest du an einem <b>geteilten Gerät</b> (z. B. Schul-iPad)? Dann klicke ganz am Ende auf <b>„Alles löschen“</b>, damit der Nächste deine Antworten nicht sieht.<div style="margin-top:10px"><button class="btn ghost" id="wipeBtn" type="button">🗑 Alles löschen</button></div></div>
   </div>
   <div class="sheet" id="sheet"></div>
   <div class="pager"><button class="btn ghost" data-go="s5">← Station 5</button><button class="btn" data-go="start">Zurück zum Start</button></div>
@@ -669,7 +669,7 @@ footer .foot-note{margin-top:12px}
       <li><b>Rollenkarten</b> (Pro 1, Contra 1, Pro 2, Contra 2): Funktionen in der Debatte, keine Personen – deshalb ohne Bild.</li>
     </ul>
     </details>
-    <p class="foot-note">Deine Eingaben bleiben nur in diesem Browserfenster und werden weder gespeichert noch verschickt.</p>
+    <p class="foot-note">Deine Eingaben werden nur auf diesem Gerät zwischengespeichert und nicht automatisch an deine Lehrkraft geschickt. Speichere am Ende dein Ergebnis als PDF (Station 6) und gib es ab.</p>
   </div>
 </footer>
 
@@ -677,7 +677,7 @@ footer .foot-note{margin-top:12px}
 (function(){
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const R={theses:{},mc:{},order:{done:false,errors:0},experts:[]};
-let ready=false;
+let ready=false; const MCC={};
 const strip=h=>{const d=document.createElement('div'); d.innerHTML=h; return d.textContent.trim();};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
@@ -772,7 +772,7 @@ function shuffled(it){
   return {...it,o:idx.map(i=>it.o[i]),w:it.w?idx.map(i=>it.w[i]):undefined,a:idx.indexOf(it.a)};
 }
 function mcBlock(container,items,{col=false,onAnswer,shuffle=false,key}={}){
-  if(key) R.mc[key]=items.map(it=>({q:strip(it.q),done:false}));
+  if(key){ R.mc[key]=items.map(it=>({q:strip(it.q),done:false})); MCC[key]=container; }
   items.forEach((it0,qi)=>{
     const it=shuffle?shuffled(it0):it0;
     const d=document.createElement('div'); d.className='qitem';
@@ -1086,6 +1086,61 @@ $('#resClass').addEventListener('input',renderSheet);
 $('#printBtn').onclick=()=>{renderSheet(); window.print();};
 window.addEventListener('beforeprint',renderSheet);
 ready=true;
+
+/* ---------- Zwischenspeichern auf dem Gerät ---------- */
+const SKEY='debatte-cpg-v1'; let restoring=false, saveT=null;
+function snapshot(){
+  return {
+    th:theses.map((_,i)=>{const s=R.theses[i]; return {v:s.v,side:s.side,arg:s.arg.value};}),
+    mc:Object.fromEntries(Object.entries(R.mc).map(([k,a])=>[k,a.map(x=>x.done?x.chosen:null)])),
+    order:{n:nextIdx,errors:R.order.errors},
+    ex:R.experts.map(e=>e.el.value),
+    self:R.self.map(s=>s.l),
+    va:{role:R.va.role,pts:R.va.pts,why:R.va.why.map(w=>w.value)},
+    name:$('#resName').value, cls:$('#resClass').value
+  };
+}
+function save(){ if(restoring) return; try{ localStorage.setItem(SKEY,JSON.stringify(snapshot())); }catch(e){} }
+const later=()=>{ clearTimeout(saveT); saveT=setTimeout(save,300); };
+document.addEventListener('input',later,true);
+document.addEventListener('click',later,true);
+window.addEventListener('pagehide',save);
+function restore(){
+  let S; try{ S=JSON.parse(localStorage.getItem(SKEY)||'null'); }catch(e){ S=null; }
+  if(!S) return;
+  restoring=true;
+  try{
+    (S.th||[]).forEach((x,i)=>{
+      const d=$$('#theses .thesis')[i]; if(!d) return;
+      if(x.v!==null&&x.v!==undefined){ const r=d.querySelector('input[type=range]'); r.value=x.v; r.dispatchEvent(new Event('input')); }
+      if(x.side){ const b=d.querySelector('.draw button'); if(b){ const o=Math.random; Math.random=()=>x.side==='Pro'?0.1:0.9; b.click(); Math.random=o; } }
+      if(x.arg) d.querySelector('textarea').value=x.arg;
+    });
+    Object.entries(S.mc||{}).forEach(([k,arr])=>{
+      const c=MCC[k]; if(!c) return;
+      const qs=$$('.qitem',c);
+      arr.forEach((ch,qi)=>{ if(ch===null||!qs[qi]) return;
+        const b=$$('.opt',qs[qi]).find(x=>strip(x.innerHTML)===ch); if(b&&!b.disabled) b.click(); });
+    });
+    if(S.order){ for(let k=0;k<S.order.n;k++){ const b=$$('#pool .opt').find(x=>x.querySelector('b').textContent===steps[k][0]); if(b) b.click(); }
+      R.order.errors=S.order.errors||0; }
+    (S.ex||[]).forEach((v,i)=>{ if(R.experts[i]&&v){ R.experts[i].el.value=v; R.experts[i].el.closest('details').open=true; } });
+    (S.self||[]).forEach((l,i)=>{ if(!l) return; const row=$$('#selfcheck .selfrow')[i]; const bi=LV.indexOf(l); if(row&&bi>=0) $$('button',row)[bi].click(); });
+    if(S.va){
+      if(S.va.role){ const b=$$('#va .va-roles button').find(x=>x.textContent===S.va.role); if(b) b.click(); }
+      (S.va.pts||[]).forEach((p,ci)=>{ if(p===null||p===undefined) return; const g=$(`#va .va-pts[data-ci="${ci}"]`); if(g) $$('button',g)[p].click(); });
+      (S.va.why||[]).forEach((w,ci)=>{ if(w&&R.va.why[ci]) R.va.why[ci].value=w; });
+    }
+    $('#resName').value=S.name||''; $('#resClass').value=S.cls||'';
+  }catch(e){ console.warn('Wiederherstellen fehlgeschlagen',e); }
+  restoring=false;
+}
+restore();
+$('#wipeBtn').onclick=()=>{
+  if(!confirm('Alle Eingaben auf diesem Gerät löschen? Speichere vorher dein PDF – das lässt sich nicht rückgängig machen.')) return;
+  restoring=true; try{ localStorage.removeItem(SKEY); }catch(e){}
+  location.hash=''; location.reload();
+};
 if(location.hash==='#s6') renderSheet();
 })();
 </script>
