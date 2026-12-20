@@ -211,12 +211,9 @@ details.why>summary::-webkit-details-marker{display:none}
 details.why>summary::before{content:"▸ ";color:var(--gold)}
 details.why[open]>summary::before{content:"▾ "}
 details.why .figure-card img{max-width:150px;height:auto}
-details.whyitem{background:#f4f8fc;border-radius:8px;padding:10px 12px;font-size:.95rem;align-self:start}
-details.whyitem summary{cursor:pointer;font-weight:700;list-style:none;font-family:var(--sans);font-size:.98rem}
-details.whyitem summary::-webkit-details-marker{display:none}
-details.whyitem summary::after{content:" ▸";color:var(--gold)}
-details.whyitem[open] summary::after{content:" ▾"}
-details.whyitem p{margin:6px 0 0}
+.whyitem{background:#f4f8fc;border-radius:8px;padding:10px 12px;font-size:.95rem}
+.whyitem b{font-family:var(--sans);font-size:.98rem}
+.whyitem p{margin:6px 0 0}
 .hook{display:grid;gap:.35rem;margin:14px 0 16px;font-family:var(--serif);font-size:1.12rem;color:#eef4fb}
 .hook p{margin:0;opacity:0;animation:hookIn .8s forwards}
 .hook p{animation-delay:.4s;color:#a9cbf0;font-weight:700}
@@ -296,10 +293,10 @@ footer .foot-note{margin-top:12px}
   <details class="why">
     <summary>Wozu debattieren?</summary>
     <div class="grid g2" style="margin-top:10px">
-      <details class="whyitem"><summary>🎯 Für dich selbst</summary><p>Du lernst, deine Meinung klar zu sagen und mit Gründen zu stützen – statt nur „Ich find das halt so“. Und du lernst, dich kurz zu fassen und schnell auf den Punkt zu kommen.</p></details>
-      <details class="whyitem"><summary>👂 Für das Miteinander</summary><p>Du übst, genau zuzuhören, die Gründe der anderen ernst zu nehmen und eine andere Meinung auszuhalten. So lassen sich Streitfragen fair lösen – ohne laut zu werden.</p></details>
-      <details class="whyitem"><summary>🗳️ Für die Demokratie</summary><p>In einer Demokratie wird über wichtige Fragen gemeinsam gestritten und dann entschieden – im Parlament, im Gemeinderat, in der SMV. Dafür braucht es Menschen, die kritische Fragen stellen und fair debattieren können.</p></details>
-      <details class="whyitem"><summary>🎤 Für später</summary><p>Vor anderen sicher sprechen brauchst du bei Referaten, in Vorstellungsgesprächen und im Beruf. Wer beide Seiten kennt, kann außerdem Behauptungen besser prüfen, auch im Netz.</p></details>
+      <div class="whyitem"><b>🎯 Für dich selbst</b><p>Du lernst, deine Meinung klar zu sagen und mit Gründen zu stützen – statt nur „Ich find das halt so“. Und du lernst, dich kurz zu fassen und schnell auf den Punkt zu kommen.</p></div>
+      <div class="whyitem"><b>👂 Für das Miteinander</b><p>Du übst, genau zuzuhören, die Gründe der anderen ernst zu nehmen und eine andere Meinung auszuhalten. So lassen sich Streitfragen fair lösen – ohne laut zu werden.</p></div>
+      <div class="whyitem"><b>🗳️ Für die Demokratie</b><p>In einer Demokratie wird über wichtige Fragen gemeinsam gestritten und dann entschieden – im Parlament, im Gemeinderat, in der SMV. Dafür braucht es Menschen, die kritische Fragen stellen und fair debattieren können.</p></div>
+      <div class="whyitem"><b>🎤 Für später</b><p>Vor anderen sicher sprechen brauchst du bei Referaten, in Vorstellungsgesprächen und im Beruf. Wer beide Seiten kennt, kann außerdem Behauptungen besser prüfen, auch im Netz.</p></div>
     </div>
     <p class="hint" style="margin:6px 0 0">Nach: Hielscher/Kemmann/Wagner, <i>Debattieren unterrichten</i> (2022).</p>
   </details>
@@ -339,7 +336,7 @@ footer .foot-note{margin-top:12px}
 
   <details class="expert"><summary>Expertenauftrag: Den Fragenfächer aufklappen <span class="tag">freiwillig</span></summary>
     <p>Eine Streitfrage lässt viel offen. Mit dem <b>Fragenfächer</b> zerlegst du sie in Unterfragen: <i>Wer? Was? Wann? Wie? Wo? Womit? Wozu?</i></p>
-    <p>Nimm die Streitfrage <i>„Soll an unserer Schule ein handyfreier Schultag pro Woche eingeführt werden?“</i> und beantworte auf einem Zettel:</p>
+    <p>Nimm die Streitfrage <i>„Soll an unserer Schule ein handyfreier Schultag pro Woche eingeführt werden?“</i> und beantworte:</p>
     <ul>
       <li><b>Wer</b> ist betroffen? Nur Schüler oder auch Lehrkräfte?</li>
       <li><b>Was</b> heißt „handyfrei“? Ausgeschaltet in der Tasche oder abgegeben?</li>
@@ -418,7 +415,8 @@ footer .foot-note{margin-top:12px}
     <div class="card" style="border-left:4px solid var(--gold)"><h4>Zum Nachdenken: Sollte man seine Meinung ändern, wenn man bessere Argumente hört?</h4>
       <p style="margin-bottom:0">In der Schlussrunde darfst du beides: bei deiner Position bleiben oder sie ändern. Entscheidend ist, dass du sagst, welcher Grund aus der Debatte für dich den Ausschlag gibt („Die Debatte hat meine Meinung bestätigt / verändert …“).</p></div>
     <div class="card"><h4>Vier Möglichkeiten, die Schlussrede anzulegen</h4>
-      <div class="grid g4" style="margin-top:6px">
+      <p class="hint" style="margin:4px 0 0">Warum vier? Die Schlussrede ist keine Wiederholung deiner Eröffnungsrede. Du blickst auf die Debatte zurück – und das geht auf verschiedene Arten. Such dir die aus, die zu eurer Debatte passt: Gab es viele Punkte, eignet sich ein Protokoll; gab es einen großen Streitpunkt, eher die Zuspitzung.</p>
+      <div class="grid g4" style="margin-top:8px">
         <div><b>„Protokoll“</b><br><span class="hint">Worüber haben wir gesprochen? Um welche Punkte ging es? Was lässt sich festhalten?</span></div>
         <div><b>„Zuspitzung“</b><br><span class="hint">Was war der wichtigste Streitpunkt? Was ließ sich nicht auflösen? Wie soll man sich nun entscheiden?</span></div>
         <div><b>„Bilanz“</b><br><span class="hint">Worin waren wir uns einig? Was sehen wir unterschiedlich? Was gibt den Ausschlag?</span></div>
@@ -443,7 +441,7 @@ footer .foot-note{margin-top:12px}
         <ul style="margin:6px 0 0;padding-left:1.1em">
           <li><b>Das Wort:</b> „Debatte“ kommt vom französischen <i>débattre</i> – wörtlich „(sich) schlagen“. Gemeint ist: mit Worten streiten statt mit Fäusten.</li>
           <li><b>Antikes Athen:</b> In der Volksversammlung berieten die Bürger öffentlich über Gesetze, Krieg und Frieden und stimmten danach ab. Redner wie <b>Demosthenes</b> (384–322 v. Chr., Bild) mussten die Versammlung mit Gründen überzeugen.</li>
-          <li><b>Parlamente:</b> Im britischen Parlament wird seit Jahrhunderten nach festen Regeln debattiert. Heute ist die Debatte in jedem Parlament der Weg zur Entscheidung – auch im Bundestag und im Bayerischen Landtag (siehe Kopfbild).</li>
+          <li><b>Parlamente:</b> Im britischen Parlament wird seit Jahrhunderten nach festen Regeln debattiert. Heute ist die Debatte in jedem Parlament der Weg zur Entscheidung – auch im Bundestag und im Bayerischen Landtag.</li>
           <li><b>Schule und Wettbewerb:</b> An Universitäten entstanden Debattierclubs, etwa die Oxford Union (1823). In Deutschland gibt es seit Anfang der 2000er-Jahre den Schulwettbewerb <i>Jugend debattiert</i>.</li>
         </ul>
       </div>
@@ -597,7 +595,7 @@ footer .foot-note{margin-top:12px}
   </div>
 
   <details class="expert"><summary>Expertenauftrag: Deine 20 Minuten Vorbereitung planen <span class="tag">freiwillig</span></summary>
-    <p>In den 20 Minuten Vorbereitung hast du nur leeres Papier. Teil dir die Zeit vorher ein. Ein möglicher Plan (kein Muss):</p>
+    <p>In den 20 Minuten Vorbereitung hast du nur leeres Papier. Teil dir die Zeit vorher ein. Ein möglicher Plan:</p>
     <ul>
       <li>2 min: Streitfrage klären – Was genau heißt die Maßnahme?</li>
       <li>6 min: Stichpunkte zur Eröffnungsrede: Einleitung – Frage – (Vorschlag) – Gründe – Zielsatz</li>
