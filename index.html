@@ -230,6 +230,13 @@ footer{background:#16294a;color:#c9d6e6;font-size:.85rem;padding:26px 0 40px;mar
 footer h3{color:#eef4fb;font-size:1.05rem;margin-top:1em}
 footer a{color:var(--gold-l)}
 footer ul{padding-left:1.1em}
+footer details{border-top:1px solid rgba(201,214,230,.25);padding:10px 0}
+footer details:last-of-type{border-bottom:1px solid rgba(201,214,230,.25)}
+footer summary{cursor:pointer;color:#eef4fb;font-family:var(--serif);font-size:1.05rem;list-style:none}
+footer summary::-webkit-details-marker{display:none}
+footer summary::before{content:"▸ ";color:var(--gold-l)}
+footer details[open] summary::before{content:"▾ "}
+footer .foot-note{margin-top:12px}
 .pager{display:flex;justify-content:space-between;gap:10px;margin-top:28px}
 .sr{position:absolute;left:-9999px}
 </style>
@@ -623,14 +630,15 @@ footer ul{padding-left:1.1em}
 <footer>
   <div class="meander" style="opacity:.35;margin-bottom:14px"></div>
   <div class="wrap">
-    <h3>Quellen</h3>
+    <details><summary>Quellen</summary>
     <ul>
       <li>Christoph-Probst-Gymnasium Gilching: „Die Debatte als mündliche Ersatzform einer Schulaufgabe in der 9. Jahrgangsstufe am CPG – Vorgaben“.</li>
       <li>Staatsinstitut für Schulqualität und Bildungsforschung (ISB): Argumentieren und Debattieren – Schwerpunkt „Sprechen und Zuhören“. Aktualisierter Auszug aus der Handreichung „Deutschunterricht – innovativ und kompetent“, München 2016.</li>
       <li>Frank Hielscher, Ansgar Kemmann, Tim Wagner: Debattieren unterrichten I. Curriculum, Übungsbeschreibungen und Systematik. Kallmeyer/Klett, E-Book 2022 (nach der 8. Auflage 2021).</li>
     </ul>
     <p>Die Beispielreden zum handyfreien Schultag wurden für diese Seite neu geschrieben.</p>
-    <h3>Bildnachweise</h3>
+    </details>
+    <details><summary>Bildnachweise</summary>
     <ul>
       <li><b>Kopfbild:</b> Rednerpult im Bayerischen Landtag (2011). Foto: Michael Lucan, <a href="https://creativecommons.org/licenses/by-sa/3.0/de/">CC BY-SA 3.0 DE</a>. <a href="https://commons.wikimedia.org/wiki/File:Rednerpult_4880.jpg">Wikimedia Commons</a>. Gegenstand, keine Person.</li>
       <li><b>Demosthenes:</b> Büste des Demosthenes, römische Marmorkopie nach einer Bronzestatue des Polyeuktos, Louvre. Foto: Eric Gaba (User:Sting), 2005, <a href="https://creativecommons.org/licenses/by-sa/2.5/deed.de">CC BY-SA 2.5</a>. <a href="https://commons.wikimedia.org/wiki/File:Demosthenes_orator_Louvre.jpg">Wikimedia Commons</a>.</li>
@@ -639,7 +647,8 @@ footer ul{padding-left:1.1em}
       <li><b>Video:</b> „Finaldebatte Altersgruppe 1 Bundesfinale 2026“, Kanal <i>Jugend debattiert</i> auf YouTube. Nur verlinkt, nicht eingebettet.</li>
       <li><b>Rollenkarten</b> (Pro 1, Contra 1, Pro 2, Contra 2): Funktionen in der Debatte, keine Personen – deshalb ohne Bild.</li>
     </ul>
-    <p>Alle Bilder sind in die Datei eingebettet; die Seite lädt nichts von außen nach. Deine Eingaben bleiben nur in diesem Browserfenster; sie werden weder gespeichert noch verschickt. Nur der Video-Link führt zu YouTube.</p>
+    </details>
+    <p class="foot-note">Deine Eingaben bleiben nur in diesem Browserfenster und werden weder gespeichert noch verschickt.</p>
   </div>
 </footer>
 
