@@ -323,7 +323,7 @@ footer .foot-note{margin-top:12px}
   <div class="kicker">Station 1</div>
   <h2>Pro oder Contra? Du weißt es vorher nicht</h2>
   <p class="lead">In der Schulaufgabe wird deine Seite <b>ausgelost</b>. Probier das hier aus: Schieb den Regler zuerst dahin, wo du selbst stehst. Dann wird dir eine Seite zugelost – und du formulierst ein Argument genau für diese Seite.</p>
-  <p class="hint" style="margin-top:-4px">Deine eigene Meinung wird nicht gespeichert und kommt nicht in dein Ergebnis-PDF.</p>
+  <p class="hint" style="margin-top:-4px">Deine Meinung kommt mit in dein Ergebnis-PDF. Sie wird nicht bewertet – es gibt hier kein Richtig oder Falsch.</p>
   <div id="theses"></div>
 
   <div class="card" style="border-left:4px solid var(--gold)">
@@ -1076,10 +1076,11 @@ function renderSheet(){
     </div></div>`;
   h+='<h3>Station 1 · Pro oder Contra?</h3>';
   if(!thN) h+='<p class="res-empty">nicht bearbeitet</p>';
-  else{ h+='<table class="res-table"><tr><th>Streitfrage</th><th>Zugelost</th><th>Dein Argument</th></tr>';
+  else{ h+='<table class="res-table"><tr><th>Streitfrage</th><th>Meine Meinung</th><th>Zugelost</th><th>Mein Argument</th></tr>';
     theses.forEach((th,i)=>{const x=R.theses[i], E='<span class="res-empty">—</span>';
       const arg=x.arg.value.trim();
-      h+=`<tr><td>${esc(th.t)}</td><td>${x.side||E}</td><td style="white-space:pre-wrap">${arg?esc(arg):E}</td></tr>`;});
+      const op=x.v===null?E:`${x.z} (${x.v} %)`;
+      h+=`<tr><td>${esc(th.t)}</td><td>${op}</td><td>${x.side||E}</td><td style="white-space:pre-wrap">${arg?esc(arg):E}</td></tr>`;});
     h+='</table>'; }
   h+=`<h4>Ist das eine gute Streitfrage? · ${sq.ok} von ${sq.total} richtig</h4>`+sq.html;
   h+='<h3>Station 3 · Videoanalyse (Finaldebatte Jugend debattiert)</h3>';
